@@ -14,7 +14,8 @@ find_package(OpenMP REQUIRED COMPONENTS CXX)
 add_library(ssquares_core src/solver.cpp)
 target_include_directories(ssquares_core PUBLIC include)
 target_link_libraries(ssquares_core PUBLIC OpenMP::OpenMP_CXX Boost::program_options)
-target_compile_options(ssquares_core PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang>:-O3;-march=native;-ffast-math>)
+# Keep IEEE behavior for robust geometric predicates; avoid fast-math.
+target_compile_options(ssquares_core PRIVATE $<$<CXX_COMPILER_ID:GNU,Clang>:-O3>)
 
 if(SSQ_ENABLE_OPENCL)
   find_package(OpenCL QUIET)
