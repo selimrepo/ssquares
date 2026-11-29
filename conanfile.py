@@ -7,7 +7,6 @@ class SquaresInSquares(ConanFile):
     package_type = "application"
     settings = "os", "compiler", "build_type", "arch"
     requires = "boost/1.86.0"
-    generators = "CMakeDeps", "CMakeToolchain"
     exports_sources = "CMakeLists.txt", "include/*", "src/*", "tests/*", "kernels/*"
 
     def layout(self):
